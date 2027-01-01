@@ -4,7 +4,7 @@ Este archivo es una "memoria" simple para saber en qué punto está el proyecto 
 
 ## Última actualización
 - Fecha: 2027-01-01
-- Estado: **Fase 2 aprobada por el usuario (OK). Lista para empezar Fase 3 cuando el usuario lo pida.**
+- Estado: **Fase 3 aprobada por el usuario (OK). Lista para empezar Fase 4 cuando el usuario lo pida.**
 
 ## Resumen rápido
 - Proyecto: Huesca City (juego web 3D, móvil primero).
@@ -48,6 +48,20 @@ Nota importante:
 Commits fase 2:
 - `9a4a29b` "Fase 2: base de datos con Docker, Prisma y seed inicial"
 - `4971b97` "Fase 2: migracion inicial y memoria de estado del proyecto"
+- `c388645` "Docs: marcar fase 2 como aprobada y punto de arranque"
+
+### Fase 3 - Primer coche jugable (OK aprobada por el usuario)
+Hecho (escenario de PRUEBAS, no mapa real):
+- `apps/game`: prototipo 3D con Three.js (coche simple con primitivas).
+- Controles: teclado (WASD/flechas, R reiniciar) + joystick táctil (móvil) + botón reiniciar táctil.
+- Física simple: acelerar, frenar, marcha atrás, giro suave, choque con obstáculos (no atraviesa paredes/cajas), cámara tercera persona, velocímetro.
+- UI móvil: pantalla completa, sin scroll/zoom accidental, área segura, funciona en vertical y horizontal.
+- Vite configurado con `host: true` para pruebas en móvil por WiFi.
+- Pruebas ejecutadas por el agente: `npm run -w @huesca-city/game build` (OK) y comprobación HTTP 200 en `http://localhost:5173`.
+- Prueba en móvil: validada por el usuario (OK).
+
+Commit fase 3:
+- (este commit) "Fase 3: prototipo de coche jugable en escenario de pruebas"
 
 ## Decisiones / notas importantes
 - No subir `.env` nunca. `.gitignore` ya lo ignora.
@@ -61,9 +75,9 @@ Commits fase 2:
 
 ### Requisitos
 - Node.js + npm
-- Docker Desktop arrancado
+- Docker Desktop arrancado (solo necesario para la BD)
 
-### 1) Base de datos (lo que ya existe)
+### 1) Base de datos
 Desde la raíz `C:\ProyectosGit\huesca-city`:
 
 ```powershell
@@ -83,18 +97,23 @@ npm run -w @huesca-city/server db:seed
 npm run -w @huesca-city/server db:studio
 ```
 
-### 2) Apps (fase 1, todavía base)
+### 2) Juego (fase 3, escenario de pruebas)
 ```powershell
 npm install
-npm run dev:game   # juego (Vite)
-npm run dev:admin  # admin (Vite)
+npm run dev:game -- --host --port 5173
+```
+- PC: abrir `http://localhost:5173/`
+- Móvil (misma WiFi): abrir la URL "Network" que muestra Vite (ej. `http://192.168.x.x:5173/`).
+- Si Windows pide permiso de firewall, permitir red local.
+
+### 3) Otros (base)
+```powershell
 npm run dev:server # server (node --watch)
+npm run dev:admin  # admin (Vite)
 ```
 
 ## Próxima fase (pendiente de tu OK para empezar)
-- **Fase 3: Primer coche jugable** (Three.js) en escenario de pruebas.
-  - Referencia visual: https://urbanrace.ignaciodapena.dev/ (solo inspiración, NO copiar código/modelos/texturas/nombre/diseño).
-  - Coche en tercera persona: acelerar, frenar, marcha atrás, girar y derrape suave.
-  - Choques, cámara que sigue, velocímetro, botón de reiniciar, teclado y botones táctiles.
-  - Funcionar en vertical y horizontal. Probar desde móvil.
-  - Skills a cargar antes de empezar: `juego-threejs`, `controles-movil`, `probar-y-revisar`.
+- **Fase 4: API** (registro, acceso, perfil, posición, misiones, lugares y ajustes, con pruebas automáticas).
+  - Un jugador no puede usar rutas de admin.
+  - Prueba: `npm test`.
+  - Skills a cargar antes de empezar: `api-segura`, `probar-y-revisar`.
