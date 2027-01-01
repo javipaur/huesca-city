@@ -1,14 +1,26 @@
-{
+﻿{
   "name": "@huesca-city/server",
   "private": true,
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/index.js",
-    "start": "node src/index.js",
-    "build": "echo \"server: sin compilacion por ahora (fase 1)\"",
-    "test": "echo \"server: sin tests por ahora (fase 1)\""
+    "dev": "node --watch --env-file=.env src/index.js",
+    "start": "node --env-file=.env src/index.js",
+    "build": "echo \"server: sin compilacion por ahora (fase 2)\"",
+    "test": "echo \"server: sin tests por ahora (fase 2)\"",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev --name init",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed": "node --env-file=.env prisma/seed.js",
+    "db:studio": "prisma studio",
+    "db:check": "node --env-file=.env src/db-check.js"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@prisma/client": "6.19.2",
+    "argon2": "0.44.0",
+    "dotenv": "16.6.1"
+  },
+  "devDependencies": {
+    "prisma": "6.19.2"
+  }
 }

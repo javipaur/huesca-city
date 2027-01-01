@@ -1,0 +1,121 @@
+// Prisma schema - Huesca City (fase 2)
+// Base de datos: PostgreSQL
+// Aprende más: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  player
+  admin
+}
+
+enum MissionStatus {
+  not_started
+  in_progress
+  completed
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(player)
+  blocked      Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+
+  playerState  PlayerState?
+  missions     UserMission[]
+  auditLogs    AuditLog[]    @relation("AuditActor")
+
+  @@map("users")
+}
+
+model PlayerState {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  posX       Float    @default(0)
+  posY       Float    @default(0)
+  posZ       Float    @default(0)
+  rotY       Float    @default(0)
+  lastSeenAt DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("player_state")
+}
+
+model Mission {
+  id          String        @id @default(cuid())
+  title       String
+  description String
+  startX      Float
+  startY      Float         @default(0)
+  startZ      Float
+  endX        Float
+  endY        Float         @default(0)
+  endZ        Float
+  active      Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  users       UserMission[]
+
+  @@map("missions")
+}
+
+model UserMission {
+  id          String        @id @default(cuid())
+  userId      String
+  missionId   String
+  status      MissionStatus @default(not_started)
+  startedAt   DateTime?
+  completedAt DateTime?
+  updatedAt   DateTime      @updatedAt
+
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mission     Mission       @relation(fields: [missionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, missionId])
+  @@map("user_missions")
+}
+
+model Place {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  posX        Float
+  posY        Float    @default(0)
+  posZ        Float
+  visible     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("places")
+}
+
+model GameSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@map("game_settings")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  actor     User     @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+
+  @@map("audit_log")
+}

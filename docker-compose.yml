@@ -1,0 +1,28 @@
+# Docker Compose para Huesca City (fase 2)
+# Levanta una base de datos PostgreSQL local.
+# Uso:
+#   docker compose up -d
+#   docker compose down        (parar, conserva datos)
+#   docker compose down -v     (parar y BORRAR datos - pide permiso antes)
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: huesca-city-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-huesca}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cambia_esta_password}
+      POSTGRES_DB: ${POSTGRES_DB:-huesca_city}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - huesca_city_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-huesca} -d ${POSTGRES_DB:-huesca_city}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  huesca_city_pgdata:
