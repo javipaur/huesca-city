@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Salida de compilación
+dist/
+build/
+
+# Variables de entorno (contienen secretos)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.swp
