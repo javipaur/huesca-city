@@ -4,7 +4,7 @@ Este archivo es una "memoria" simple para saber en qué punto está el proyecto 
 
 ## Última actualización
 - Fecha: 2027-01-01
-- Estado: **Fase 3 aprobada por el usuario (OK). Lista para empezar Fase 4 cuando el usuario lo pida.**
+- Estado: **Fase 4 en curso (API implementada y tests pasando). Pendiente de prueba/OK del usuario.**
 
 ## Resumen rápido
 - Proyecto: Huesca City (juego web 3D, móvil primero).
@@ -61,11 +61,30 @@ Hecho (escenario de PRUEBAS, no mapa real):
 - Prueba en móvil: validada por el usuario (OK).
 
 Commit fase 3:
-- (este commit) "Fase 3: prototipo de coche jugable en escenario de pruebas"
+- `3409f10` "Fase 3: prototipo de coche jugable en escenario de pruebas"
+
+### Fase 4 - API (EN CURSO, pendiente OK)
+Hecho:
+- API con Fastify en `apps/server/src/app.js` + entrada `apps/server/src/index.js`.
+- Seguridad: contraseñas con argon2, JWT (`@fastify/jwt`), permisos por rol en servidor, validación de entradas (JSON schema), rate limit global y más estricto en login/registro, CORS, secretos en `.env`.
+- Endpoints jugador: `POST /auth/register`, `POST /auth/login`, `GET /me`, `GET/PUT /me/position`, `GET /missions`, `GET /me/missions`, `POST /me/missions/:id/start`, `POST /me/missions/:id/complete`, `GET /places`, `GET /settings`.
+- Endpoints admin: `GET /admin/users`, `PATCH /admin/users/:id/block`, `POST/PATCH /admin/missions`, `POST/PATCH /admin/places`, `PUT /admin/settings/:key`, `GET /admin/audit-log`.
+- Registro de auditoría (`audit_log`) en acciones admin.
+- Pruebas automáticas en `apps/server/test/api.test.js` (node:test + inyección Fastify + BD real). Limpián sus propios datos de prueba.
+- `.env.example` actualizado con `JWT_SECRET`.
+
+Pruebas ejecutadas por el agente:
+- `npm test -w @huesca-city/server` -> **15 tests, 15 pass, 0 fail**.
+- Smoke test real del servidor: `GET /health` respondió 200 con JSON esperado.
+
+Pendiente para cerrar fase 4:
+- Prueba manual del usuario (comandos abajo) y **OK**.
+- Hacer commit de la fase cuando haya OK.
 
 ## Decisiones / notas importantes
 - No subir `.env` nunca. `.gitignore` ya lo ignora.
 - La contraseña del admin la define el usuario en `.env` (`ADMIN_PASSWORD`).
+- `JWT_SECRET` debe estar en `apps/server/.env` (hay valor de ejemplo en `.env.example`).
 - No inventar calles: el mapa real vendrá de `data/map.osm` en fase 6.
 - Prisma fijado a 6.19.2 (CLI y client alineados) para evitar mezcla de versiones.
 - Para comandos de BD se usa `apps/server/.env`.
@@ -75,7 +94,7 @@ Commit fase 3:
 
 ### Requisitos
 - Node.js + npm
-- Docker Desktop arrancado (solo necesario para la BD)
+- Docker Desktop arrancado (para BD/API)
 
 ### 1) Base de datos
 Desde la raíz `C:\ProyectosGit\huesca-city`:
@@ -97,23 +116,20 @@ npm run -w @huesca-city/server db:seed
 npm run -w @huesca-city/server db:studio
 ```
 
-### 2) Juego (fase 3, escenario de pruebas)
+### 2) API (fase 4)
 ```powershell
-npm install
+npm run dev:server
+```
+- Health: `http://localhost:3000/health`
+- Pruebas automáticas: `npm test -w @huesca-city/server`
+
+### 3) Juego (fase 3, escenario de pruebas)
+```powershell
 npm run dev:game -- --host --port 5173
 ```
 - PC: abrir `http://localhost:5173/`
-- Móvil (misma WiFi): abrir la URL "Network" que muestra Vite (ej. `http://192.168.x.x:5173/`).
-- Si Windows pide permiso de firewall, permitir red local.
-
-### 3) Otros (base)
-```powershell
-npm run dev:server # server (node --watch)
-npm run dev:admin  # admin (Vite)
-```
+- Móvil (misma WiFi): abrir la URL "Network" que muestra Vite.
 
 ## Próxima fase (pendiente de tu OK para empezar)
-- **Fase 4: API** (registro, acceso, perfil, posición, misiones, lugares y ajustes, con pruebas automáticas).
-  - Un jugador no puede usar rutas de admin.
-  - Prueba: `npm test`.
-  - Skills a cargar antes de empezar: `api-segura`, `probar-y-revisar`.
+- **Fase 5: Juego** (escena/personaje/cámara/teclado/joystick/colisiones/minimapa).
+  - Skills a cargar antes de empezar: `juego-threejs`, `controles-movil`, `probar-y-revisar`.

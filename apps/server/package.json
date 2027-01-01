@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node --watch --env-file=.env src/index.js",
     "start": "node --env-file=.env src/index.js",
-    "build": "echo \"server: sin compilacion por ahora (fase 2)\"",
-    "test": "echo \"server: sin tests por ahora (fase 2)\"",
+    "build": "echo \"server: sin compilacion por ahora (fase 4)\"",
+    "test": "node --env-file=.env --test",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev --name init",
     "db:migrate:deploy": "prisma migrate deploy",
@@ -16,9 +16,14 @@
     "db:check": "node --env-file=.env src/db-check.js"
   },
   "dependencies": {
+    "@fastify/cors": "^11.2.0",
+    "@fastify/jwt": "^10.0.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/sensible": "^6.0.4",
     "@prisma/client": "6.19.2",
     "argon2": "0.44.0",
-    "dotenv": "16.6.1"
+    "dotenv": "16.6.1",
+    "fastify": "^5.8.4"
   },
   "devDependencies": {
     "prisma": "6.19.2"
