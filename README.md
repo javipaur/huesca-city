@@ -1,35 +1,81 @@
-# Huesca City
+# 🏙️ HUESCA CITY
 
-Juego web 3D (móvil primero) para caminar y correr en tercera persona por el casco antiguo de Huesca.
+### Discover Huesca. Explore it. Live the experience.
 
-## Objetivo de la fase 1 (jugabilidad inicial)
-- Recorrer la plaza López Allué, San Pedro el Viejo, Ayuntamiento y Catedral.
-- Misión: recoger un paquete en la plaza y subirlo a la catedral.
-- Sin coches, sin peatones y sin multijugador (por ahora).
+**Huesca City** es una experiencia urbana interactiva en 3D que permite explorar el casco histórico de Huesca desde una perspectiva inmersiva en tercera persona.
 
-## Tecnologías
-- **Cliente (juego):** TypeScript, Vite, Three.js
-- **Servidor (API):** Node.js, Fastify
-- **Base de datos:** PostgreSQL con Prisma
-- **Entorno:** Docker Compose
+Recorre sus calles, descubre sus lugares más emblemáticos y completa misiones mientras exploras una recreación digital de la ciudad.
 
-## Estructura prevista
-- `apps/game/` — juego (escena, personaje, cámara, controles, colisiones, minimapa, misiones)
-- `apps/server/` — API
-- `apps/admin/` — panel de control
-- `packages/shared/` — tipos comunes
-- `data/` — `map.osm`, fotos y scripts que convierten el mapa a datos del juego
+<br/>
 
-## Estado actual
-Fase 0 (preparación): repositorio inicial, reglas del proyecto y skills de trabajo.
+<!-- HERO: sustituye esta imagen por la captura de Stitch -->
+<p align="center">
+  <img src="docs/assets/huesca-city-preview.png" alt="Huesca City - Experiencia urbana 3D" width="100%" />
+</p>
 
-## Cómo arrancar (se irá completando por fases)
-Por ahora solo está la preparación del proyecto.
+<p align="center">
+  <strong>Una nueva forma de descubrir Huesca.</strong>
+</p>
 
-1. Requisitos: Node.js, npm, Git y Docker (Docker se usará desde la fase 2).
-2. Más adelante: `npm install` y `npm run dev` (cuando exista la estructura de la fase 1).
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/3D-Three.js-black?style=for-the-badge&logo=threedotjs" />
+  <img src="https://img.shields.io/badge/TypeScript-Ready-blue?style=for-the-badge&logo=typescript" />
+  <img src="https://img.shields.io/badge/Platform-Web-4285F4?style=for-the-badge" />
+</p>
 
-## Nota sobre el mapa
-Las calles y edificios se generarán a partir de `data/map.osm`.
-- Si falta el archivo, se usará un escenario de prueba claramente marcado (nunca se inventarán calles reales).
-- Se indicará la atribución a OpenStreetMap.
+---
+
+## 🌆 El proyecto
+
+Huesca City nace con una idea: transformar la ciudad en un entorno digital explorable.
+
+El proyecto combina tecnologías web modernas y gráficos 3D para construir una experiencia interactiva en la que el usuario puede desplazarse libremente por diferentes zonas de la ciudad.
+
+El objetivo es recrear progresivamente el entorno urbano, sus calles y edificios, incorporando personajes, navegación, misiones y nuevas posibilidades de interacción.
+
+### 🧭 Explora lugares emblemáticos
+
+La primera experiencia de juego está centrada en el casco histórico de Huesca:
+
+- **Plaza López Allué**
+- **San Pedro el Viejo**
+- **Ayuntamiento**
+- **Catedral de Huesca**
+
+### 🎮 ¿Qué podrás hacer?
+
+- Explorar la ciudad en tercera persona.
+- Caminar y correr por el entorno urbano.
+- Descubrir edificios y espacios emblemáticos.
+- Completar misiones y objetivos.
+- Recoger y entregar objetos.
+- Consultar información mediante elementos interactivos.
+- Disfrutar de una experiencia adaptada a dispositivos móviles.
+
+---
+
+## 🖥️ Tecnologías
+
+| Tecnología | Utilización |
+|---|---|
+| TypeScript | Desarrollo tipado |
+| Three.js | Renderizado y entorno 3D |
+| Vite | Desarrollo y compilación del cliente |
+| Node.js | Entorno de ejecución |
+| Fastify | API backend |
+| PostgreSQL | Persistencia de datos |
+| Prisma | ORM y acceso a datos |
+| Docker | Entorno de servicios |
+
+---
+
+## 🏗️ Arquitectura del proyecto
+
+El proyecto está organizado como un monorepo para separar las diferentes responsabilidades:
+
+```text
+huesca-city/
+│
+├── apps/
+│   ├── game/          # Experiencia 3D y
