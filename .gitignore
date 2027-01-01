@@ -1,14 +1,14 @@
-# Dependencias
+# .env (secretos) - NO subir a Git
+.env
+.env.*
+!.env.example
+
+# Dependencias (muy pesadas)
 node_modules/
 
 # Salida de compilación
 dist/
 build/
-
-# Variables de entorno (contienen secretos)
-.env
-.env.*
-!.env.example
 
 # Logs
 *.log

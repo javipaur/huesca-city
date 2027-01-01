@@ -1,0 +1,21 @@
+{
+  "name": "huesca-city",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Huesca City - juego web 3D (monorepo)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @huesca-city/game",
+    "dev:game": "npm run dev -w @huesca-city/game",
+    "dev:server": "npm run dev -w @huesca-city/server",
+    "dev:admin": "npm run dev -w @huesca-city/admin",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

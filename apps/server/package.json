@@ -1,0 +1,14 @@
+{
+  "name": "@huesca-city/server",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "build": "echo \"server: sin compilacion por ahora (fase 1)\"",
+    "test": "echo \"server: sin tests por ahora (fase 1)\""
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

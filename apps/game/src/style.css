@@ -1,0 +1,7 @@
+:root { color-scheme: light; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+body { margin: 0; background: #f4f1ea; color: #1f2a1f; }
+.page { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+.tag { display: inline-block; background: #dbe7d2; color: #2f5a2f; padding: 4px 10px; border-radius: 999px; font-size: 14px; margin: 0 0 12px; }
+h1 { font-size: 40px; margin: 0 0 12px; }
+p, li { font-size: 18px; line-height: 1.5; }
+.small { color: #555; margin-top: 24px; font-size: 14px; }
