@@ -4,7 +4,7 @@ Este archivo es una "memoria" simple para saber en qué punto está el proyecto 
 
 ## Última actualización
 - Fecha: 2027-01-01
-- Fase actual en curso: **Fase 2 (Base de datos) — migración ejecutada; falta seed y prueba con Prisma Studio por parte del usuario**
+- Estado: **Fase 2 aprobada por el usuario (OK). Lista para empezar Fase 3 cuando el usuario lo pida.**
 
 ## Resumen rápido
 - Proyecto: Huesca City (juego web 3D, móvil primero).
@@ -19,16 +19,16 @@ Este archivo es una "memoria" simple para saber en qué punto está el proyecto 
 
 ## Fases
 
-### Fase 0 — Preparación (OK, commit hecho)
+### Fase 0 - Preparación (OK, commit hecho)
 - `git init`, `.gitignore`, `README.md`, `AGENTS.md`, skills en `.opencode/skills/*`.
 - Commit: `85fdba1` "Fase 0: preparación inicial del proyecto".
 
-### Fase 1 — Estructura (OK, commit hecho)
+### Fase 1 - Estructura (OK, commit hecho)
 - Workspaces npm + apps base (game/server/admin/shared/data).
 - Probado: `npm install` y build de workspaces OK.
 - Commit: `d7537d3` "Fase 1: estructura base con workspaces npm".
 
-### Fase 2 — Base de datos (EN CURSO)
+### Fase 2 - Base de datos (OK aprobada por el usuario)
 Hecho:
 - `docker-compose.yml` con PostgreSQL 16 (volumen persistente).
 - `.env.example` (raíz) y `apps/server/.env.example` (sin secretos).
@@ -39,17 +39,15 @@ Hecho:
 - Dependencias instaladas y `prisma generate` ejecutado OK.
 - Docker Desktop arrancado y contenedor `huesca-city-db` en marcha (healthy).
 - Migración ejecutada OK: `apps/server/prisma/migrations/20270101083231_init/migration.sql`.
-- `apps/server/.env` creado localmente a partir de `.env.example` (NO está en Git). **Falta que el usuario ponga su `ADMIN_PASSWORD` real en ese archivo antes del seed.**
+- Conexión comprobada: `npm run -w @huesca-city/server db:check` -> "Conexión OK".
+- `apps/server/.env` creado localmente a partir de `.env.example` (NO está en Git).
 
-Pendiente para cerrar fase 2:
-1. Poner `ADMIN_PASSWORD` (mínimo 8 caracteres) en `apps/server/.env`.
-2. Ejecutar seed: `npm run -w @huesca-city/server db:seed`
-3. Comprobar: `npm run -w @huesca-city/server db:check`
-4. Abrir Prisma Studio y verificar tablas/datos: `npm run -w @huesca-city/server db:studio`
-5. Cuando el usuario dé OK: hacer commit de la fase 2 (migración + ajuste package.json).
+Nota importante:
+- El **seed no lo ejecutó el agente** porque la contraseña del admin la define el usuario en `apps/server/.env` (`ADMIN_PASSWORD`). El usuario debe ejecutar el seed cuando ponga su contraseña.
 
-Commit ya hecho en esta fase (parte previa): `9a4a29b` "Fase 2: base de datos con Docker, Prisma y seed inicial".
-Nota: falta commitear la migración generada y un ajuste menor de `apps/server/package.json` (sin BOM) cuando se cierre la fase.
+Commits fase 2:
+- `9a4a29b` "Fase 2: base de datos con Docker, Prisma y seed inicial"
+- `4971b97` "Fase 2: migracion inicial y memoria de estado del proyecto"
 
 ## Decisiones / notas importantes
 - No subir `.env` nunca. `.gitignore` ya lo ignora.
@@ -57,37 +55,35 @@ Nota: falta commitear la migración generada y un ajuste menor de `apps/server/p
 - No inventar calles: el mapa real vendrá de `data/map.osm` en fase 6.
 - Prisma fijado a 6.19.2 (CLI y client alineados) para evitar mezcla de versiones.
 - Para comandos de BD se usa `apps/server/.env`.
+- Trabajar una fase cada vez y esperar "OK" antes de seguir.
 
-## Cómo arrancar el proyecto (estado actual)
+## Cómo arrancar el proyecto (donde nos quedamos)
 
 ### Requisitos
 - Node.js + npm
 - Docker Desktop arrancado
 
-### Base de datos (fase 2)
+### 1) Base de datos (lo que ya existe)
 Desde la raíz `C:\ProyectosGit\huesca-city`:
 
 ```powershell
 # Levantar PostgreSQL
 docker compose --env-file apps/server/.env up -d
 
-# Ver estado
+# Ver estado (debe salir healthy)
 docker compose ps
 
-# (si hace falta) aplicar migraciones
-npm run -w @huesca-city/server db:migrate:deploy
-
-# Cargar datos iniciales (requiere ADMIN_PASSWORD en apps/server/.env)
-npm run -w @huesca-city/server db:seed
-
-# Comprobar conteos
+# Comprobar conexión
 npm run -w @huesca-city/server db:check
 
-# Ver tablas en navegador
+# (solo la primera vez, después de poner ADMIN_PASSWORD en apps/server/.env)
+npm run -w @huesca-city/server db:seed
+
+# Ver tablas/datos en navegador
 npm run -w @huesca-city/server db:studio
 ```
 
-### App (fase 1, todavía sin BD conectada al juego)
+### 2) Apps (fase 1, todavía base)
 ```powershell
 npm install
 npm run dev:game   # juego (Vite)
@@ -95,5 +91,10 @@ npm run dev:admin  # admin (Vite)
 npm run dev:server # server (node --watch)
 ```
 
-## Próxima fase (cuando la 2 esté aprobada)
-- Fase 3: primer coche jugable (Three.js) en escenario de pruebas (referencia visual, sin copiar assets/código).
+## Próxima fase (pendiente de tu OK para empezar)
+- **Fase 3: Primer coche jugable** (Three.js) en escenario de pruebas.
+  - Referencia visual: https://urbanrace.ignaciodapena.dev/ (solo inspiración, NO copiar código/modelos/texturas/nombre/diseño).
+  - Coche en tercera persona: acelerar, frenar, marcha atrás, girar y derrape suave.
+  - Choques, cámara que sigue, velocímetro, botón de reiniciar, teclado y botones táctiles.
+  - Funcionar en vertical y horizontal. Probar desde móvil.
+  - Skills a cargar antes de empezar: `juego-threejs`, `controles-movil`, `probar-y-revisar`.
