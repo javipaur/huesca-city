@@ -78,4 +78,112 @@ El proyecto está organizado como un monorepo para separar las diferentes respon
 huesca-city/
 │
 ├── apps/
-│   ├── game/          # Experiencia 3D y
+│   ├── game/          # Experiencia 3D y jugabilidad
+│   ├── server/        # API backend
+│   └── admin/         # Panel de administración
+│
+├── packages/
+│   └── shared/        # Tipos y recursos compartidos
+│
+├── data/              # Datos geográficos y recursos
+│
+├── package.json
+└── README.md
+```
+
+---
+
+## 🗺️ Construido a partir de la ciudad real
+
+La recreación del entorno urbano toma como referencia datos geográficos de OpenStreetMap.
+
+La intención es utilizar información real para representar calles y edificios, evitando inventar elementos geográficos cuando no existan datos disponibles.
+
+Se incluirá la correspondiente atribución a OpenStreetMap y sus colaboradores.
+
+---
+
+## 🚀 Instalación y desarrollo
+
+### Requisitos
+
+- Node.js 20 o superior.
+- npm.
+- Git.
+- Docker (para los servicios que lo requieran).
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/javipaur/huesca-city.git
+
+cd huesca-city
+```
+
+### Instalar dependencias
+
+```bash
+npm install
+```
+
+### Iniciar el entorno de desarrollo
+
+```bash
+npm run dev
+```
+
+### Otros comandos
+
+```bash
+# Ejecutar el cliente 3D
+npm run dev:game
+
+# Ejecutar el servidor
+npm run dev:server
+
+# Ejecutar el panel de administración
+npm run dev:admin
+
+# Compilar los proyectos
+npm run build
+
+# Ejecutar los tests
+npm run test
+```
+
+---
+
+## 🛣️ Roadmap
+
+- [x] Preparación del repositorio y arquitectura inicial.
+- [x] Desarrollo inicial de la API Fastify.
+- [x] Autenticación, roles y validaciones iniciales.
+- [ ] Construcción del entorno 3D.
+- [ ] Recreación del casco histórico.
+- [ ] Personaje y controles de movimiento.
+- [ ] Cámara en tercera persona y colisiones.
+- [ ] Sistema de misiones.
+- [ ] Adaptación y optimización móvil.
+- [ ] Panel de administración.
+- [ ] Ampliación progresiva de la ciudad.
+
+---
+
+## 🎯 Visión del proyecto
+
+Huesca City quiere ir más allá de un mapa convencional.
+
+La idea es crear una ciudad digital en la que explorar, interactuar y descubrir lugares de una manera diferente, combinando desarrollo web, modelado 3D y experiencias interactivas.
+
+**Huesca no solo se visita. También se puede explorar virtualmente.**
+
+---
+
+<p align="center">
+  <strong>HUESCA CITY</strong><br/>
+  <em>Explore the city. Experience something different.</em>
+</p>
+
+<p align="center">
+  Developed with ❤️ and technology.
+</p>
